@@ -1,5 +1,5 @@
 {
-  "name": "model-unloader",
+  "name": "@darukutsu/model-unloader",
   "version": "1.0.0",
   "description": "OpenCode V2 plugin that unloads the current session's model from its provider endpoint",
   "type": "module",
@@ -18,14 +18,35 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "prepare": "npm run build"
+    "prepack": "npm run build"
   },
   "peerDependencies": {
     "@opencode/plugin": ">=2.0.0"
   },
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "devDependencies": {
+    "@opencode/plugin": "^2.3.0",
     "@types/node": "^26.6.6",
     "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "darukutsu <darupeter@pm.me>",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "model",
+    "ollama",
+    "local-inference"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/darukutsu/opencode-model-unloader.git"
+  },
+  "homepage": "https://github.com/darukutsu/opencode-model-unloader#readme",
+  "bugs": "https://github.com/darukutsu/opencode-model-unloader/issues",
+  "publishConfig": {
+    "access": "public"
   }
 }
