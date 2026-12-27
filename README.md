@@ -1,16 +1,16 @@
 # model-unloader
 
-OpenCode v2 plugin that adds a `/unload` command to unload the current session's model from its provider endpoint. Frees GPU memory on local inference servers (Ollama, LocalAI, LM Studio, Strata) without restarting the server.
+OpenCode v2 TUI plugin that adds a `/unload` command to unload the selected model from its provider endpoint. Frees GPU memory on local inference servers (Ollama, LocalAI, LM Studio, Strata) without restarting the server.
 
 ## Why
 
-Local model servers keep models loaded in VRAM after use. `/unload` sends the provider-specific unload request so the model is evicted immediately, freeing memory for the next model. The command result is reported as a synthetic system message — it never triggers a model response.
+Local model servers keep models loaded in VRAM after use. `/unload` sends the provider-specific unload request so the model is evicted immediately, freeing memory for the next model. The result is shown as a toast — no session is opened and no model response is triggered.
 
 ## Requirements
 
-- OpenCode v2 (`opencode serve` or the TUI)
+- OpenCode v2 TUI
 - `@opencode/plugin >= 2.0.0` (peer dependency, provided by OpenCode)
-- Node.js + TypeScript to build (only if you modify the source; `dist/` is committed)
+- Node.js + TypeScript to build (only if you modify the source; `dist/` is built on publish)
 
 ## Installation
 
@@ -66,7 +66,7 @@ Add an `unload` block inside each provider's `settings` in `opencode.jsonc`:
 
 ## Usage
 
-In any session with a model selected:
+With a model selected — in a session or on the home screen:
 
 ```text
 /unload
@@ -74,11 +74,11 @@ In any session with a model selected:
 
 The plugin:
 
-1. Resolves the session's model → `providerID` + `modelID`
+1. Resolves the selected model → `providerID` + `modelID`
 2. Reads the provider's `settings.unload` from `opencode.jsonc`
 3. Builds the unload request for the configured strategy
 4. Sends it (5s timeout)
-5. Reports success/failure as a synthetic system message (no model inference)
+5. Shows success/failure as a toast
 
 ## Strategies
 
@@ -132,15 +132,15 @@ For providers without a built-in strategy, use `custom` with either a `curl` str
 
 ## Providers not in config
 
-If the session's provider isn't in the `providers` map, the plugin tries to infer a strategy from the baseURL (local hosts like `*.lan`, `localhost` → `ollama`). Otherwise it reports that the provider needs config.
+If the provider isn't in the `providers` map, the plugin reports that it needs an `unload` block — there is no other source for its `baseURL` to infer a strategy from.
 
 ## Edge cases
 
-- No model selected → message: "Pick a model first"
-- No `unload` config → message with strategy options
-- No `baseURL` → message
-- HTTP error / timeout (5s) → reports failure with status + response body
-- Config error (bad curl/request) → reports error message
+- No model selected → warning toast: "Pick a model first"
+- No `unload` config → error toast with strategy options
+- No `baseURL` → error toast
+- HTTP error / timeout (5s) → error toast with status + response body
+- Config error (bad curl/request) → error toast
 
 ## License
 

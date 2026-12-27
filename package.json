@@ -9,6 +9,10 @@
     ".": {
       "types": "./types/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./tui": {
+      "types": "./types/tui.d.ts",
+      "default": "./dist/tui.js"
     }
   },
   "files": [
